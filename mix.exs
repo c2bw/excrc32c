@@ -27,6 +27,7 @@ defmodule Excrc32c.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:benchee, "~> 1.5", only: :dev, runtime: false},
       {:ex_doc, "~> 0.37.3", only: :dev, runtime: false}
     ]
   end
