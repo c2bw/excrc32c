@@ -1,7 +1,7 @@
 defmodule Excrc32c.MixProject do
   use Mix.Project
 
-  @version "0.1.0"
+  @version "0.2.0"
   @url "https://github.com/c2bw/excrc32c"
 
   def project do
@@ -27,6 +27,7 @@ defmodule Excrc32c.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:benchee, "~> 1.5", only: :dev, runtime: false},
       {:ex_doc, "~> 0.37.3", only: :dev, runtime: false}
     ]
   end
@@ -45,7 +46,7 @@ defmodule Excrc32c.MixProject do
     [
       main: "readme",
       name: "excrc32c",
-      canonical: "http://hexdocs.pm/excrc32c",
+      canonical: "https://hexdocs.pm/excrc32c",
       source_url: @url,
       extras: ["README.md", "LICENSE"]
     ]
