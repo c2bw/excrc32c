@@ -10,7 +10,7 @@ All credit goes to the original author(s):
 
 ## Installation
 
-The package can be installedby adding `excrc32c` to your list of dependencies in `mix.exs`:
+The package can be installed by adding `excrc32c` to your list of dependencies in `mix.exs`:
 
 ```elixir
 def deps do
