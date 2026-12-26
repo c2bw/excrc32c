@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.1 - 2026-12-26
+
+### Added
+
+- Added `Excrc32c.crc32c/2` to continue a checksum from a previous one, for processing data in chunks.
+- `Excrc32c.crc32c/1` now accepts any iodata, not only binaries.
+
+### Changed
+
+- Improved CRC32C performance by roughly 2x on inputs of 1 KB and larger.
+- Included the changelog in the Hex package and documentation.
+
 ## 0.2.0 - 2026-07-05
 
 ### Changed
