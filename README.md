@@ -11,7 +11,7 @@ The package can be installed by adding `excrc32c` to your list of dependencies i
 ```elixir
 def deps do
   [
-    {:excrc32c, "~> 0.2.0"}
+    {:excrc32c, "~> 0.2.1"}
   ]
 end
 ```
@@ -25,37 +25,58 @@ iex> Excrc32c.crc32c("DYB|O")
 0
 ```
 
+Any iodata is accepted:
+
+```elixir
+iex> Excrc32c.crc32c(["1234", [?5, "6789"]])
+3808858755
+```
+
+Pass a previous checksum to process data in chunks, without loading it all into memory:
+
+```elixir
+"large_file.bin"
+|> File.stream!(65_536)
+|> Enum.reduce(0, fn chunk, crc -> Excrc32c.crc32c(crc, chunk) end)
+```
+
 ### Performance
 
 Tested using [`benchee`](https://github.com/bencheeorg/benchee):
 ```
-##### With input random 1 KB #####
+##### With input 16 B #####
 Name            ips        average  deviation         median         99th %
-0.2.0      340.31 K        2.94 μs    ±33.59%        3.07 μs        4.10 μs
-0.1.0       86.52 K       11.56 μs    ±44.39%       10.24 μs       20.48 μs
+0.2.1        4.10 M      243.91 ns  ±1089.34%         166 ns         614 ns
+0.2.0        2.93 M      341.62 ns   ±920.58%         257 ns         793 ns
 
 Comparison:
-0.2.0      340.31 K
-0.1.0       86.52 K - 3.93x slower +8.62 μs
+0.2.1        4.10 M
+0.2.0        2.93 M - 1.40x slower +97.71 ns
 
-##### With input random 32 KB #####
+##### With input 1 KB #####
 Name            ips        average  deviation         median         99th %
-0.2.0       10.83 K       92.33 μs    ±50.87%      102.40 μs      102.40 μs
-0.1.0        2.72 K      368.25 μs    ±30.36%      409.60 μs      409.60 μs
+0.2.1      182.10 K        5.49 μs   ±194.56%        5.25 μs       15.58 μs
+0.2.0       92.55 K       10.81 μs   ±265.89%        8.55 μs       25.93 μs
 
 Comparison:
-0.2.0       10.83 K
-0.1.0        2.72 K - 3.99x slower +275.92 μs
+0.2.1      182.10 K
+0.2.0       92.55 K - 1.97x slower +5.31 μs
 
-##### With input random 1 MB #####
-Name               ips        average  deviation         median         99th %
-0.2.0           345.23        2.90 ms     ±7.88%        2.87 ms        4.77 ms
-0.1.0            86.85       11.51 ms     ±5.35%       11.37 ms       13.52 ms
+##### With input 32 KB #####
+Name            ips        average  deviation         median         99th %
+0.2.1        6.48 K      154.23 μs    ±28.25%      139.69 μs      232.29 μs
+0.2.0        3.31 K      302.42 μs    ±32.42%      283.05 μs      476.38 μs
 
 Comparison:
-0.2.0       345.23
-0.1.0        86.85 - 3.97x slower +8.62 ms
+0.2.1        6.48 K
+0.2.0        3.31 K - 1.96x slower +148.19 μs
+
+##### With input 1 MB #####
+Name            ips        average  deviation         median         99th %
+0.2.1        185.69        5.39 ms    ±17.39%        5.28 ms        7.62 ms
+0.2.0         87.58       11.42 ms    ±18.26%       11.44 ms       15.48 ms
+
+Comparison:
+0.2.1        185.69
+0.2.0         87.58 - 2.12x slower +6.03 ms
 ```
-
- 
-

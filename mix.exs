@@ -1,7 +1,7 @@
 defmodule Excrc32c.MixProject do
   use Mix.Project
 
-  @version "0.2.0"
+  @version "0.2.1"
   @url "https://github.com/c2bw/excrc32c"
 
   def project do
